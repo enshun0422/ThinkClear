@@ -85,6 +85,12 @@ public class AnalyzerSelfTest {
 		check("邊界：剛好 70 字不是長句", !hasType("字".repeat(69) + "。", Mode.READING, IssueType.LONG_SENTENCE));
 		check("邊界：71 字是長句", hasType("字".repeat(70) + "。", Mode.READING, IssueType.LONG_SENTENCE));
 		check("邊界：剛好 3 個逗號不是長句", !hasType("甲，乙，丙，丁。", Mode.READING, IssueType.LONG_SENTENCE));
+		// 使用者回報：卡方分配的定義被標成長句，因為 Z₁, Z₂, ..., Zₖ 的半形逗號被算進去
+		check("公式裡列舉的半形逗號不算，定義不是長句", !hasType(
+				"若 Z₁, Z₂, ..., Zₖ 是 k 個互相獨立的標準常態變數，它們的平方和 Z₁² + ... + Zₖ² 服從自由度為 k 的卡方分配（χ²）。",
+				Mode.READING, IssueType.LONG_SENTENCE));
+		check("英文列舉的半形逗號不算", !hasType("座標 (x, y, z, w) 代表一個點。", Mode.READING, IssueType.LONG_SENTENCE));
+		check("中文之間的半形逗號照樣算", hasType("先做甲,再做乙,然後丙,最後丁,完成。", Mode.READING, IssueType.LONG_SENTENCE));
 		check("「顯然」是省略步驟", has("這顯然是對的。", Mode.READING, IssueType.LEAP, "顯然"));
 		check("「只要…就」是省略步驟", hasType("只要改一下設定就好了。", Mode.READING, IssueType.LEAP));
 		check("「難不難」不是省略步驟", !hasType("先看整篇難不難。", Mode.READING, IssueType.LEAP));

@@ -210,11 +210,31 @@ public class TextAnalyzer {
 			if (!Character.isWhitespace(c)) {
 				chars++;
 			}
-			if (c == '，' || c == ',') {
+			if (c == '，' || (c == ',' && besideChinese(sentence, i))) {
 				commas++;
 			}
 		}
 		return chars > LONG_CHARS || commas > LONG_COMMAS;
+	}
+
+	/**
+	 * 半形逗號旁邊（跳過空白）有中文字，才當成分句的逗號。
+	 * 公式或英文裡的列舉（Z₁, Z₂, ..., Zₖ、x, y）不算，否則一個短短的定義會被當成長句。
+	 */
+	private static boolean besideChinese(String s, int comma) {
+		int p = comma - 1;
+		while (p >= 0 && Character.isWhitespace(s.charAt(p))) {
+			p--;
+		}
+		int n = comma + 1;
+		while (n < s.length() && Character.isWhitespace(s.charAt(n))) {
+			n++;
+		}
+		return (p >= 0 && isChinese(s.charAt(p))) || (n < s.length() && isChinese(s.charAt(n)));
+	}
+
+	private static boolean isChinese(char c) {
+		return Character.UnicodeScript.of(c) == Character.UnicodeScript.HAN;
 	}
 
 	/** 找出程式碼區塊（``` 包起來的）與看起來像公式或程式的行，相鄰的行合併成一段。 */

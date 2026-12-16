@@ -44,7 +44,7 @@ java -p bin -m ThinkClear/thinkclear.App
 java -p bin -m ThinkClear/thinkclear.AnalyzerSelfTest
 ```
 
-81 項自我測試（不用 JUnit），每條規則都有正常、邊界與錯誤輸入的案例，也包含詞庫的分組、改名、匯入匯出與舊檔轉換。
+84 項自我測試（不用 JUnit），每條規則都有正常、邊界與錯誤輸入的案例，也包含詞庫的分組、改名、匯入匯出與舊檔轉換。
 
 ## 程式架構
 
