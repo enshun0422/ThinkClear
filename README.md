@@ -38,6 +38,19 @@ java -p bin -m ThinkClear/thinkclear.App
 
 編譯過之後，也可以雙擊 `ThinkClear.bat` 開啟。
 
+**可執行檔（不用安裝 Java）**：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File packaging\build-exe.ps1
+```
+
+會產生 `dist\ThinkClear\` 資料夾（約 120 MB）和壓縮檔 `dist\ThinkClear-windows.zip`（約 80 MB）。資料夾裡有：
+- `ThinkClear.exe`：一個很小的啟動程式（`packaging\Launcher.cs`，用 Windows 內建的 C# 編譯器編譯）
+- `app\ThinkClear.jar`：程式本體
+- `runtime\`：附帶的 Java 執行環境
+
+把整個資料夾複製到別台 Windows 電腦，雙擊 `ThinkClear.exe` 就能用，不用另外安裝 Java。只複製 exe 是不能用的。
+
 ## 測試
 
 ```powershell
